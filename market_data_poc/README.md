@@ -1,6 +1,6 @@
 # Market Data PoC
 
-This is a Python proof of concept inside the existing `silence16g-beep/-` repository. It is not an Android app and does not replace the existing static web interface.
+This is a Python proof of concept inside the existing `silence16g-beep/-` repository. It is not the Android app and does not replace the existing web interface. The root repository now contains an Android UI and an independent Kotlin indicator module, but no live Pocket Option source has been integrated into that app.
 
 It uses the MIT-licensed `lordralinc/pocket_option` SDK, pinned to commit `799ae3845a8afa0c82a0b1f63eba29ad9ff4c062` (SDK version 0.4.0). The integration is a narrow read-only facade; it exposes no order, balance, or account-management methods. The underlying SDK itself contains trading APIs, but this PoC does not call or expose them.
 

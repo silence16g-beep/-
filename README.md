@@ -30,4 +30,14 @@
 
 Результаты исследования сторонних библиотек и альтернативных источников см. в [RESEARCH.md](./RESEARCH.md).
 
-В [market_data_poc/](./market_data_poc/) добавлен отдельный Python read-only PoC на базе существующего MIT SDK; это не Android-приложение и live-проверка требует авторизованного локального запуска.
+В [market_data_poc/](./market_data_poc/) находится отдельный Python read-only PoC на базе MIT SDK. В корне также есть нативный Kotlin Android-проект с отдельным модулем расчёта индикаторов, но он пока не подключён к источнику котировок: PoC использует недокументированный интерфейс, а SDK не проверен для упаковки в Android. В APK нет сессионного ввода, подключения, котировок или сигналов. Демо-режим не подтверждён.
+
+## Android build
+
+При установленном Android SDK API 35 и JDK 21:
+
+```bash
+./gradlew :analytics:test :app:assembleDebug
+```
+
+Это собирает preview APK интерфейса и библиотеки аналитики, но не означает, что Pocket Option connector или live data работают. Workflow `Android app` в GitHub Actions публикует preview debug APK как артефакт на 30 дней после push.
