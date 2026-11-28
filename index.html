@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10151d">
+    <title>Точка входа — подключение к площадке</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Точка входа">
+          <span class="brand-mark" aria-hidden="true">Т</span>
+          <span>ТОЧКА ВХОДА</span>
+        </a>
+        <span class="environment-badge">ИНТЕГРАЦИЯ НЕ НАСТРОЕНА</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">СИНХРОНИЗАЦИЯ С ПЛОЩАДКОЙ</p>
+        <h1 id="page-title">Рабочее пространство</h1>
+        <p class="intro-copy">Подключение и аналитика станут доступны после настройки официального источника данных.</p>
+      </section>
+
+      <section class="connection-card panel" aria-labelledby="connection-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ШАГ 1</p>
+            <h2 id="connection-title">Подключение к площадке</h2>
+          </div>
+          <span class="status-pill" id="connection-status" role="status">Не подключено</span>
+        </div>
+        <p class="muted">Войдите на площадку самостоятельно. Приложение не читает данные браузерной сессии.</p>
+        <div class="connection-actions">
+          <a class="button button-primary" href="https://pocketoption.com/" target="_blank" rel="noopener noreferrer">
+            ПОДКЛЮЧИТЬСЯ К ТОРГОВОЙ ПЛОЩАДКЕ
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button class="button button-secondary" id="demo-confirm" type="button">Я НА ДЕМО-СЧЁТЕ</button>
+        </div>
+        <p class="notice" id="connection-message" aria-live="polite">
+          Для проверки демо-сессии требуется официальный коннектор. Подключение пока недоступно.
+        </p>
+      </section>
+
+      <section class="workspace-grid" aria-label="Инструменты приложения">
+        <article class="panel control-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">РЫНОК</p>
+              <h2>Параметры</h2>
+            </div>
+          </div>
+          <label class="field-label" for="instrument">ВАЛЮТНАЯ ПАРА</label>
+          <select id="instrument" disabled>
+            <option>Ожидание данных площадки</option>
+          </select>
+          <label class="field-label" for="expiry">ВРЕМЯ ЭКСПИРАЦИИ</label>
+          <select id="expiry" disabled>
+            <option>Ожидание данных площадки</option>
+          </select>
+          <p class="field-hint">Значения появятся только после получения от площадки.</p>
+        </article>
+
+        <article class="panel indicators-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">АНАЛИТИКА</p>
+              <h2>Индикаторы</h2>
+            </div>
+          </div>
+          <p class="muted">Индикаторы требуют реального потока котировок.</p>
+          <div class="indicator-list" aria-label="Доступные аналитические инструменты">
+            <span>RSI</span><span>MACD</span><span>EMA</span><span>SMA</span>
+            <span>Bollinger Bands</span><span>Stochastic</span><span>ATR</span>
+            <span>Свечи</span><span>Тренд</span><span>Импульс</span>
+            <span>Уровни</span>
+          </div>
+          <button class="button button-secondary full-width" type="button" disabled>
+            ВКЛЮЧИТЬ ВСЕ ИНДИКАТОРЫ
+          </button>
+        </article>
+      </section>
+
+      <section class="signal-panel panel" aria-labelledby="signal-title">
+        <div>
+          <p class="eyebrow">АНАЛИЗ РЫНКА</p>
+          <h2 id="signal-title">Торговый сигнал</h2>
+          <p class="muted">Сигнал не формируется без проверенных котировок и выбранных параметров.</p>
+        </div>
+        <button class="button button-signal" type="button" disabled>ПОЛУЧИТЬ СИГНАЛ</button>
+        <div class="signal-result" role="status" aria-live="polite">
+          <span class="signal-placeholder">Нет данных для анализа</span>
+          <span class="signal-details">Параметры, время входа и обратный отсчёт недоступны</span>
+        </div>
+      </section>
+
+      <section class="panel history-panel" aria-labelledby="history-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ДЕМО-СЧЁТ</p>
+            <h2 id="history-title">Архив результатов</h2>
+          </div>
+          <span class="muted">Ожидание подключения</span>
+        </div>
+        <p class="muted">Архив будет заполняться только подтверждёнными результатами сделок из подключённого источника.</p>
+      </section>
+      <footer>Нет соединения с потоком котировок · данные не запрашиваются и не имитируются</footer>
+    </main>
+  </body>
+</html>

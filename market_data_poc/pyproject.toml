@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tochka-entry-market-data-poc"
+version = "0.1.0"
+description = "Read-only Pocket Option market-data proof of concept"
+requires-python = ">=3.13"
+dependencies = [
+    "pocket-option @ git+https://github.com/lordralinc/pocket_option.git@799ae3845a8afa0c82a0b1f63eba29ad9ff4c062",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2"]
+
+[project.scripts]
+tochka-market-data = "market_data_connector.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
